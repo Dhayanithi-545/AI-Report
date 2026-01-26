@@ -70,7 +70,7 @@ export default inngest.createFunction(
                         - Is well-structured with clear sections
                         - Keeps the reader informed and engaged
                         Format the response as a proper newsletter with a title and organized content.
-                        Make it email-friendly with clear sections and engaging subject lines.`
+                        Make it email-friendly with clear sections and engaging subject lines. For best regard name, use the name Dhayanithi`
                     },
                     {
                         role: "user",
