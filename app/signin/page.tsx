@@ -16,6 +16,8 @@ const FloatingParticles = () => {
 
     const ctx = canvas.getContext('2d');
     if (!ctx) return;
+    
+    let animationId: number;
 
     const setCanvasSize = () => {
       canvas.width = window.innerWidth;
@@ -32,10 +34,12 @@ const FloatingParticles = () => {
       speedX: number;
       speedY: number;
       opacity: number;
+      private canvas: HTMLCanvasElement;
 
-      constructor() {
-        this.x = Math.random() * canvas.width;
-        this.y = Math.random() * canvas.height;
+      constructor(canvas: HTMLCanvasElement) {
+        this.canvas = canvas;
+        this.x = Math.random() * this.canvas.width;
+        this.y = Math.random() * this.canvas.height;
         this.size = Math.random() * 2 + 1;
         this.speedX = (Math.random() - 0.5) * 0.5;
         this.speedY = (Math.random() - 0.5) * 0.5;
@@ -46,10 +50,10 @@ const FloatingParticles = () => {
         this.x += this.speedX;
         this.y += this.speedY;
 
-        if (this.x > canvas.width) this.x = 0;
-        if (this.x < 0) this.x = canvas.width;
-        if (this.y > canvas.height) this.y = 0;
-        if (this.y < 0) this.y = canvas.height;
+        if (this.x > this.canvas.width) this.x = 0;
+        if (this.x < 0) this.x = this.canvas.width;
+        if (this.y > this.canvas.height) this.y = 0;
+        if (this.y < 0) this.y = this.canvas.height;
       }
 
       draw() {
@@ -61,11 +65,11 @@ const FloatingParticles = () => {
       }
     }
 
-    const particles: Particle[] = [];
     const particleCount = 50;
+    const particles: Particle[] = [];
 
     for (let i = 0; i < particleCount; i++) {
-      particles.push(new Particle());
+      particles.push(new Particle(canvas));
     }
 
     const animate = () => {
@@ -75,14 +79,17 @@ const FloatingParticles = () => {
         particle.update();
         particle.draw();
       });
-
-      requestAnimationFrame(animate);
+      animationId = requestAnimationFrame(animate);
     };
 
     animate();
 
+    // Cleanup function
     return () => {
       window.removeEventListener('resize', setCanvasSize);
+      if (animationId) {
+        cancelAnimationFrame(animationId);
+      }
     };
   }, []);
 
