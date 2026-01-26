@@ -215,7 +215,7 @@ export default function WireframeDottedGlobe({
     };
 
     // Set up rotation and interaction
-    const rotation = [0, 0];
+    const rotation: [number, number] = [0, 0];
     let autoRotate = true;
     const rotationSpeed = 0.5;
 

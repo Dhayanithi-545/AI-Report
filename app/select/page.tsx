@@ -110,7 +110,7 @@ export default function SelectPage() {
     <div className="min-h-screen bg-black relative overflow-hidden">
        <div className="absolute inset-0 flex items-center justify-center pointer-events-none">
                 <div className="opacity-10 blur-sm scale-150">
-                  <WireframeDottedGlobe position="center" />
+                  <WireframeDottedGlobe/>
                 </div>
               </div>
       
