@@ -1,3 +1,5 @@
+
+
 {
   "builds": [
     {
@@ -10,7 +12,7 @@
     }
   ],
   "functions": {
-    "pages/api/**/*.js": {
+    "pages/api/**/*.js":{
       "maxDuration": 60,
       "memory": 1024
     }
