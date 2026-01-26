@@ -106,7 +106,7 @@ export default function DashboardPage() {
         {/* Static Blurred Globe Background */}
         <div className="absolute inset-0 flex items-center justify-center pointer-events-none">
           <div className="opacity-30 blur-sm scale-150">
-            <WireframeDottedGlobe position="center" />
+            <WireframeDottedGlobe />
           </div>
         </div>
         
